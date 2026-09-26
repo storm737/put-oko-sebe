@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="sr">
+<head>
+<meta charset="utf-8">
+<title>Put oko sebe — vizual 1:1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@300&display=swap" rel="stylesheet">
+<style>
+/* Kvadratni vizual 1080 x 1080 — slojevi odozdo nagore (z-index u zagradi). */
+:root{ --bg:#FDF7E1; --heart:#FBEEC8; --line:#4A3728; }
+*{ box-sizing:border-box; margin:0; padding:0; }
+html,body{ width:1080px; height:1080px; overflow:hidden; background:var(--bg); }
+.stage{ position:relative; width:1080px; height:1080px; overflow:hidden; background:var(--bg); }
+.layer{ position:absolute; }
+
+/* 1 (z0) — veliko asimetrično srce, širi se udesno iza teksta */
+.heart{ left:-40px; top:40px; width:1090px; z-index:0; overflow:visible; }
+
+/* 2 (z1) — deca, cela fotografija u nepravilnoj mrlji + tanka izmaknuta linija */
+.kids{ left:474px; bottom:130px; width:596px; aspect-ratio:2048/773; z-index:1; filter:drop-shadow(0 14px 20px rgba(74,55,40,.16)); }
+.kids img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; clip-path:url(#blob); }
+.kids .ring{ position:absolute; inset:0; width:100%; height:100%; overflow:visible; fill:none; stroke:var(--line); stroke-width:1.5; opacity:.65; transform:scale(1.03,1.08) rotate(-1.4deg); }
+.kids .sprig{ position:absolute; left:3%; bottom:-34%; width:58px; color:var(--line); overflow:visible; }
+
+/* 3 (z2) — Mina, isečena bez pozadine, do donje ivice; NEMA gradijenta */
+.mina{ left:-58px; bottom:-24px; height:940px; width:auto; z-index:2; filter:drop-shadow(0 26px 40px rgba(74,55,40,.16)); }
+
+/* 4 (z3) — doodle grafika i rukopis */
+.doodle{ z-index:3; color:var(--line); }
+.doodle path{ fill:none; stroke:currentColor; stroke-width:1.5; stroke-linecap:round; stroke-linejoin:round; }
+.d-heart{ left:742px; top:128px; width:210px; }
+.note{ left:690px; top:412px; z-index:3; font-family:Kalam,"Segoe Script",cursive; font-weight:300; font-size:36px; line-height:1.5; color:var(--line); transform:rotate(-13deg); transform-origin:0 100%; padding-bottom:40px; }
+.note span{ display:block; }
+.note span:nth-child(2){ margin-left:-8px; } .note span:nth-child(3){ margin-left:-14px; }
+.note .h{ position:absolute; left:150px; bottom:44px; width:36px; }
+.note .sw{ position:absolute; left:-6px; bottom:0; width:190px; }
+
+</style>
+</head>
+<body>
+<div class="stage">
+  <svg class="layer heart" viewBox="0 0 640 540" aria-hidden="true"><defs><linearGradient id="hg" x1="0.08" y1="0" x2="0.92" y2="1"><stop offset="0" stop-color="#F7DF9A"/><stop offset=".55" stop-color="#FAE8B4"/><stop offset="1" stop-color="#FDF3D3"/></linearGradient></defs><path fill="url(#hg)" d="M322 124C304 52 236 10 164 30 72 56 22 150 50 242c38 112 176 190 250 282 14-8 26-20 34-30 78-96 214-150 268-246 50-92 8-206-82-236-84-28-160 32-198 112Z"/></svg>
+
+  <figure class="layer kids">
+    <svg class="ring" viewBox="0 0 1 1" preserveAspectRatio="none"><path vector-effect="non-scaling-stroke" d="M0 0.44C0.03 0.30 0.11 0.30 0.15 0.20 0.19 0.10 0.26 0.12 0.31 0.05 0.36 0 0.44 0.02 0.5 0 0.58 0 0.64 0.03 0.72 0.015 0.8 0 0.88 0 0.93 0.04 0.985 0.08 1 0.16 1 0.3 1 0.5 0.995 0.66 0.965 0.8 0.93 0.94 0.85 0.93 0.78 0.9 0.7 0.87 0.62 0.96 0.52 0.985 0.4 1 0.33 0.9 0.24 0.92 0.14 0.95 0.05 0.9 0.02 0.74 0 0.62 0 0.52 0 0.44Z"/></svg>
+    <img src="../assets/img/hero-deca-full.webp" alt="">
+    <svg class="sprig" viewBox="0 0 60 90" aria-hidden="true"><path d="M40 86C30 64 24 44 30 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M30 8c8 6 12 16 9 26-9-4-12-16-9-26ZM29 30C19 28 11 34 9 44c9 3 18-3 20-14ZM33 52c8-3 17 0 20 9-8 5-18 2-20-9Z" fill="currentColor"/></svg>
+  </figure>
+
+  <img class="layer mina" src="../assets/img/hero-mina-cut.webp" alt="Mina Stanić">
+
+  <svg class="layer doodle d-heart" viewBox="0 0 170 150" aria-hidden="true"><path d="M4 144C32 130 58 108 74 78 54 60 40 36 54 18 66 4 82 8 86 28 92 6 112 2 124 16 138 34 118 64 92 84 112 84 138 76 166 60"/></svg>
+
+  <p class="layer note doodle"><span>Sva deca</span><span>zaslužuju da</span><span>se čuju.</span>
+    <svg class="h" viewBox="0 0 30 27" aria-hidden="true"><path d="M15 25C8 20 2 15 2 9.4 2 5.2 5.2 2.4 9 2.4c2.7 0 4.9 1.6 6 4.1 1.1-2.5 3.3-4.1 6-4.1 3.8 0 7 2.8 7 7C28 15 22 20 15 25Z"/></svg>
+    <svg class="sw" viewBox="0 0 120 40" aria-hidden="true"><path d="M2 37C30 34 70 26 116 5"/></svg>
+  </p>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><clipPath id="blob" clipPathUnits="objectBoundingBox"><path d="M0 0.44C0.03 0.30 0.11 0.30 0.15 0.20 0.19 0.10 0.26 0.12 0.31 0.05 0.36 0 0.44 0.02 0.5 0 0.58 0 0.64 0.03 0.72 0.015 0.8 0 0.88 0 0.93 0.04 0.985 0.08 1 0.16 1 0.3 1 0.5 0.995 0.66 0.965 0.8 0.93 0.94 0.85 0.93 0.78 0.9 0.7 0.87 0.62 0.96 0.52 0.985 0.4 1 0.33 0.9 0.24 0.92 0.14 0.95 0.05 0.9 0.02 0.74 0 0.62 0 0.52 0 0.44Z"/></clipPath></svg>
+</div>
+</body>
+</html>
