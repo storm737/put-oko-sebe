@@ -250,6 +250,11 @@
      Primalac se podešava u Netlify panelu (Forms > Notifications), ne u kodu. */
   var FALLBACK_MAIL = 'putokosebeprijava@gmail.com';
 
+  /* Web3Forms (radi bez Netlify-jevog „Form detection“): besplatan pristupni ključ se dobija na web3forms.com
+     unosom adrese primaoca (putokosebeprijava@gmail.com); ključ je JAVAN po dizajnu i sme da stoji u kodu.
+     Dok je prazan, koristi se samo Netlify Forms. Kad se upiše, forma prvo šalje ovde, a Netlify je rezerva. */
+  var WEB3FORMS_KEY = '';
+
   function encode(form) {
     var pairs = [];
     [].slice.call(form.elements).forEach(function (el) {
@@ -302,6 +307,33 @@
     });
   }
 
+  /* Web3Forms: JSON POST; polja se šalju pod svojim nazivima, "Email" postaje reply-to. */
+  function sendWeb3(form) {
+    var data = { access_key: WEB3FORMS_KEY, from_name: 'Sajt Put oko sebe', botcheck: '' };
+    [].slice.call(form.elements).forEach(function (el) {
+      if (!el.name || el.disabled || el.type === 'submit' || el.type === 'button') return;
+      if (el.name === 'form-name' || el.name === 'bot-field') return;
+      var v = (el.value || '').trim();
+      if (!v) return;
+      if (el.name === 'subject') data.subject = v;
+      else if (el.name.toLowerCase() === 'email') data.email = v;
+      else data[el.name] = v;
+    });
+    var hp = form.querySelector('input[name="bot-field"]');
+    if (hp && hp.value) return Promise.resolve({ ok: true, res: null, text: 'honeypot' });   // bot: tiho odbaci
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data)
+    }).then(function (res) {
+      return res.text().catch(function () { return ''; }).then(function (text) {
+        var ok = res.ok;
+        try { ok = ok && JSON.parse(text).success !== false; } catch (e) {}
+        return { ok: ok, res: res, text: text };
+      });
+    });
+  }
+
   document.querySelectorAll('form[data-ajax]').forEach(function (form) {
     var msg = form.querySelector('.form__msg');
     var btn = form.querySelector('button[type="submit"]');
@@ -327,15 +359,20 @@
       var here = window.location.pathname.replace(/\/+$/, '');
       if (here && targets.indexOf(here) < 0) targets.push(here);
 
+      // Lanac pokušaja: [Web3Forms ako je ključ upisan] -> Netlify "/" -> Netlify adresa strane
+      var steps = [];
+      if (WEB3FORMS_KEY) steps.push({ name: 'web3forms', run: function () { return sendWeb3(form); } });
+      targets.forEach(function (t) { steps.push({ name: 'netlify ' + t, run: function () { return post(t, body); } }); });
+
       var attempt = function (i) {
-        var url = targets[i];
-        return post(url, body).then(function (r) {
+        var st = steps[i];
+        return st.run().then(function (r) {
           if (r.ok) return true;
-          logFail(form, url, r.res, r.text, null);
-          return i + 1 < targets.length ? attempt(i + 1) : false;
+          logFail(form, st.name, r.res, r.text, null);
+          return i + 1 < steps.length ? attempt(i + 1) : false;
         }, function (err) {
-          logFail(form, url, null, '', err);
-          return i + 1 < targets.length ? attempt(i + 1) : false;
+          logFail(form, st.name, null, '', err);
+          return i + 1 < steps.length ? attempt(i + 1) : false;
         });
       };
 

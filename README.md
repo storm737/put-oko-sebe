@@ -583,3 +583,11 @@ validacije osim HTML `required`. Izmene u `assets/js/main.js`: (1) **dijagnostik
 (2) drugi pokušaj na adresu same strane ako `/` ne uspe; (3) ako ništa ne uspe, poruka nudi link „otvori mejl sa već popunjenom porukom“ (mailto, klik je izbor posetioca), pa se tekst ne gubi.
 **Najverovatniji uzrok je 404 = Netlify ne prepoznaje formu** (*Site configuration → Forms* mora imati uključen „Form detection“, i ponovo se objavljuje `dist` POSLE uključivanja; posle toga tab *Forms* mora da prikaže
 4 forme). Drugi uzroci: greška na Netlify strani (5xx), ili blokada (ad-blocker/mreža) — konzola pokazuje koji je.
+
+**Kontakt forma — uzrok pronađen (26.09.):** živi sajt na sve četiri forme odgovara **404** kada se šalje `POST /` sa `form-name=kontakt|novosti-naslovna|novosti-blog|obavestenje-radionice`
+(dijagnostički POST sa popunjenim honeypot poljem, bez prijave/mejla) — dakle **Netlify uopšte nema registrovane forme za ovaj sajt**. Kod je ispravan: `fetch('/', POST, application/x-www-form-urlencoded)`,
+telo sadrži `form-name`, a `<form name="kontakt" data-netlify="true">` i skriveno `form-name` polje su u živom HTML-u. Endpoint je klasičan Netlify Forms (nema funkcija ni env promenljivih).
+Popravka je u Netlify panelu: *Site configuration → Forms → Enable form detection*, pa **ponovo objaviti `dist`** (detekcija radi samo pri objavi); tab *Forms* mora da pokaže 4 forme.
+**Rezerva koja ne zavisi od Netlify-a:** u `assets/js/main.js` je `WEB3FORMS_KEY = ''`. Ključ se besplatno dobija na web3forms.com unosom `putokosebeprijava@gmail.com` (stiže mejlom; javan je po dizajnu).
+Kad se upiše, forma prvo šalje na Web3Forms (JSON, polja pod svojim nazivima, „Email“ = reply-to), pa tek onda na Netlify. Napomena o privatnosti: tada tekst upita prolazi kroz servis treće strane
+(Web3Forms) — uskladiti sa rečenicom ispod forme („ne prosleđujem ih trećim licima“) i sa politikom privatnosti.
