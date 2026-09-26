@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /404
 
-Sitemap: https://putokosebe.rs/sitemap.xml
+Sitemap: https://putokosebe.com/sitemap.xml

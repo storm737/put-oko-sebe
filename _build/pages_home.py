@@ -35,7 +35,7 @@ JSONLD = """{
  "name":"Put oko sebe — Mina Stanić",
  "alternateName":"Put oko sebe",
  "description":"Individualni i grupni online rad sa decom, tinejdžerima i mladima na emocijama, samopouzdanju, stidljivosti, strahovima, granicama i odnosima sa vršnjacima.",
- "url":"https://putokosebe.rs",
+ "url":"https://putokosebe.com",
  "email":"putokosebe@gmail.com",
  "telephone":"+381604779700",
  "sameAs":["https://www.instagram.com/put.oko.sebe/"],

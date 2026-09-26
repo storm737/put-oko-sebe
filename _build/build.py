@@ -20,7 +20,7 @@ SITE = {
     "ig":    "put.oko.sebe",
     "ig_url": "https://www.instagram.com/put.oko.sebe/",
     # PRAVU DOMENU upisati ovde (ili postaviti promenljivu okruzenja SITE_URL pre pokretanja).
-    "url":   os.environ.get("SITE_URL", "https://putokosebe.rs").rstrip("/"),
+    "url":   os.environ.get("SITE_URL", "https://putokosebe.com").rstrip("/"),
 }
 
 # Stavka je ili ("fajl.html", "Naziv") ili (None, "Naziv", [pod-stavke]).

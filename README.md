@@ -280,8 +280,7 @@ Pitanja i tekstove rezultata menjaš u nizovima `QUESTIONS` i `R` na vrhu fajla.
 
 ## Pre objave — šta treba od Mine
 
-1. **Domen.** U `_build/build.py`, `SITE["url"]` je trenutno `https://putokosebe.rs`
-   (placeholder). Promeni na pravi domen pa pokreni build — popravlja canonical,
+1. **Domen.** U `_build/build.py`, `SITE["url"]` je **`https://putokosebe.com`** (pravi domen, potvrdila Mina 26.09.). Ako se domen menja, promeni ga tu pa pokreni build — popravlja canonical,
    og:url i sitemap.
 2. **Iskustva roditelja.** Sekcija je ubačena (vidi dole), ali proveriti da su roditelji pristali na objavu svojih poruka.
    Kada stignu, idu na `domina.html` (ispod „Šta tvoje dete dobija").
@@ -575,5 +574,12 @@ Ograničenja: besplatni plan ima 100 slanja mesečno; lokalno (`localhost`, pyth
 - **Redosled naslova** ispravljen (nije bilo skokova h2→h4 ni h1→h3); izgled je isti (klase `.h3`/`.h4`).
 - **Sitemap** sa `lastmod` koji se menja samo kad se sadržaj strane stvarno promeni (`_build/.lastmod.json`), `robots.txt`, `404.html` (noindex).
 - **`dist/` = ono što se objavljuje na Netlify.** Build ga pravi: samo HTML, korišćene slike/CSS/JS i konfiguracija — **bez `_build`, `README.md`, `Domina.JPG`, `vizual/`, `_build/arhiva` (originali dečjih fotografija) i 21 neiskorišćene slike**. Netlify: *Add new site → Deploy manually* pa prevući folder **`dist`** (ili povezati git; `netlify.toml` već ima `publish = "dist"`). `_headers`: keširanje (CSS/JS 1 godina — imaju otisak u adresi, slike 30 dana) i bezbednosna zaglavlja.
-- **Pre objave obavezno:** (1) upisati **pravu domenu** u `SITE["url"]` u `build.py` (ili `SITE_URL=https://... py build.py`) — sada je `https://putokosebe.rs`; ako domena bude drugačija, kanonske adrese, sitemap i JSON-LD moraju da se ponovo izgrade; (2) zameniti `POST_DATES` u `seo.py` pravim datumima objave tekstova; (3) proveriti podatke u `Course` (početak 26.9.2026, cena) — ako se program menja, menja se u `seo.py`.
+- **Pre objave obavezno:** (1) domena je **`https://putokosebe.com`** (već upisana u `SITE["url"]` u `build.py`; ili `SITE_URL=https://... py build.py`) — ako se promeni, kanonske adrese, sitemap i JSON-LD se ponovo izgrade; (2) zameniti `POST_DATES` u `seo.py` pravim datumima objave tekstova; (3) proveriti podatke u `Course` (početak 26.9.2026, cena) — ako se program menja, menja se u `seo.py`.
 - **Posle objave:** dodati sajt u **Google Search Console** i **Bing Webmaster Tools** (verifikacija preko DNS-a ili meta tagom), poslati `sitemap.xml`; napraviti **Google Business Profile** (online usluga, oblast Srbija) i povezati Instagram; proveriti markup na `search.google.com/test/rich-results`; Core Web Vitals na PageSpeed Insights. Za lokalni SEO (Vršac/Novi Sad…) treba stvarna adresa ili oblast delovanja — sada je samo „Srbija i region“.
+
+**Kontakt forma — greška pri slanju na živom sajtu (26.09.):** živa strana `putokosebe.com/kontakt` ima ispravan markup (proverena GET-om: `data-netlify`, `form-name`, honeypot), dakle problem je
+u odgovoru Netlify-a na POST, ne u samom kodu forme. Nema env promenljivih ni serverskih funkcija; forma šalje `application/x-www-form-urlencoded` na Netlify Forms (`fetch` POST na `/`). Nema serverske
+validacije osim HTML `required`. Izmene u `assets/js/main.js`: (1) **dijagnostika** — svaki neuspeh ispisuje u konzolu `console.error('[forma "kontakt"] slanje nije uspelo', {url, status, statusText, body, hint})`;
+(2) drugi pokušaj na adresu same strane ako `/` ne uspe; (3) ako ništa ne uspe, poruka nudi link „otvori mejl sa već popunjenom porukom“ (mailto, klik je izbor posetioca), pa se tekst ne gubi.
+**Najverovatniji uzrok je 404 = Netlify ne prepoznaje formu** (*Site configuration → Forms* mora imati uključen „Form detection“, i ponovo se objavljuje `dist` POSLE uključivanja; posle toga tab *Forms* mora da prikaže
+4 forme). Drugi uzroci: greška na Netlify strani (5xx), ili blokada (ad-blocker/mreža) — konzola pokazuje koji je.

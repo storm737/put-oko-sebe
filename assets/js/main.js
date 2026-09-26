@@ -260,6 +260,48 @@
     return pairs.join('&');
   }
 
+  /* Dijagnostika: tačan status i odgovor servera idu u konzolu (DevTools > Console). */
+  function logFail(form, url, res, bodyText, err) {
+    if (!window.console || !console.error) return;
+    console.error('[forma "' + (form.getAttribute('name') || '?') + '"] slanje nije uspelo', {
+      url: url,
+      status: res ? res.status : null,
+      statusText: res ? res.statusText : null,
+      redirected: res ? res.redirected : null,
+      responseUrl: res ? res.url : null,
+      body: bodyText ? bodyText.slice(0, 400) : null,
+      error: err ? String(err) : null,
+      hint: res && res.status === 404
+        ? 'Netlify ne prepoznaje formu: Site configuration > Forms > uključiti Form detection, pa ponovo objaviti dist.'
+        : (res && res.status >= 500 ? 'Greška na Netlify strani; probati kasnije.' : undefined)
+    });
+  }
+
+  /* Ako ništa ne uspe, poruka se ne gubi: nudi se mejl sa već popunjenim tekstom (klik je izbor posetioca). */
+  function mailtoFallback(form) {
+    var lines = [];
+    [].slice.call(form.elements).forEach(function (el) {
+      if (!el.name || el.type === 'hidden' || el.type === 'submit' || el.type === 'button' || el.name === 'bot-field') return;
+      var v = (el.value || '').trim();
+      if (v) lines.push(el.name + ': ' + v);
+    });
+    var subj = (form.querySelector('input[name="subject"]') || {}).value || 'Upit sa sajta';
+    return 'mailto:' + FALLBACK_MAIL + '?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(lines.join('\n'));
+  }
+
+  /* Pokušaj slanja na jednu adresu; vraća {ok, res, text} ili baca grešku mreže. */
+  function post(url, body) {
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Accept': 'text/html,application/json,*/*' },
+      body: body
+    }).then(function (res) {
+      return res.text().catch(function () { return ''; }).then(function (text) {
+        return { ok: res.ok, res: res, text: text };
+      });
+    });
+  }
+
   document.querySelectorAll('form[data-ajax]').forEach(function (form) {
     var msg = form.querySelector('.form__msg');
     var btn = form.querySelector('button[type="submit"]');
@@ -279,17 +321,32 @@
       if (btn) { btn.disabled = true; btn.textContent = 'Šaljem…'; }
       if (msg) msg.hidden = true;
 
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: encode(form)
-      }).then(function (res) {
-        if (!res.ok) throw new Error('status ' + res.status);
-        show(form.getAttribute('data-success') || 'Hvala, poruka je poslata. Javiću vam se u najkraćem roku.', false);
-        form.reset();
-      }).catch(function () {
-        show('Nešto nije uspelo i poruka nije poslata. Pokušajte ponovo ili pišite direktno na <a href="mailto:' +
-          FALLBACK_MAIL + '">' + FALLBACK_MAIL + '</a>.', true);
+      var body = encode(form);
+      // Netlify prima POST na "/" i na adresu same strane; ako prva ne uspe, pokušava se druga.
+      var targets = ['/'];
+      var here = window.location.pathname.replace(/\/+$/, '');
+      if (here && targets.indexOf(here) < 0) targets.push(here);
+
+      var attempt = function (i) {
+        var url = targets[i];
+        return post(url, body).then(function (r) {
+          if (r.ok) return true;
+          logFail(form, url, r.res, r.text, null);
+          return i + 1 < targets.length ? attempt(i + 1) : false;
+        }, function (err) {
+          logFail(form, url, null, '', err);
+          return i + 1 < targets.length ? attempt(i + 1) : false;
+        });
+      };
+
+      attempt(0).then(function (sent) {
+        if (sent) {
+          show(form.getAttribute('data-success') || 'Hvala, poruka je poslata. Javiću vam se u najkraćem roku.', false);
+          form.reset();
+        } else {
+          show('Nešto nije uspelo i poruka nije poslata. Pokušajte ponovo, ili je pošaljite mejlom — ' +
+            '<a href="' + mailtoFallback(form) + '">otvori mejl sa već popunjenom porukom</a> (' + FALLBACK_MAIL + ').', true);
+        }
       }).then(function () {
         if (btn) { btn.disabled = false; btn.innerHTML = label; }
       });
