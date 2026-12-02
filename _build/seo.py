@@ -66,6 +66,8 @@ CRUMBS = {
     "domina.html": [("Grupni programi", "grupni-programi.html"), ("DOMINA", "domina.html")],
     "sos-za-roditelje.html": [("SOS za roditelje", "sos-za-roditelje.html")],
     "veliki-mali-razgovori.html": [("Veliki i Mali razgovori", "veliki-mali-razgovori.html")],
+    "masterclass.html": [("Masterclass", "masterclass.html")],
+    "dostupni-resursi.html": [("Dostupni resursi", "dostupni-resursi.html")],
     "o-meni.html": [("O meni", "o-meni.html")],
     "kontakt.html": [("Kontakt", "kontakt.html")],
     "blog.html": [("Blog", "blog.html")],
@@ -182,6 +184,21 @@ def graph(page, base, site, lastmod, all_pages):
             "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "startDate": "2026-09-26",
                                   "courseWorkload": "P3M", "instructor": {"@id": PERSON},
                                   "location": {"@type": "VirtualLocation", "url": url}},
+        })
+        faq = faq_from_html(page["body"])
+        if faq:
+            nodes.append({"@type": "FAQPage", "@id": url + "#faq", "mainEntity": faq, "inLanguage": "sr"})
+    elif file == "masterclass.html":
+        nodes.append({
+            "@type": "Course", "@id": url + "#course", "name": "Šta kada se desi svađa u kući?",
+            "description": "Snimljeni Zoom masterclass za roditelje (oko 60 minuta) o porodičnim svađama, granicama i "
+                           "popravljanju odnosa posle konflikta. Trajan pristup snimku.",
+            "provider": {"@id": ORG}, "instructor": {"@id": PERSON}, "inLanguage": "sr", "url": url,
+            "audience": {"@type": "PeopleAudience", "audienceType": "Roditelji"},
+            "offers": {"@type": "Offer", "price": "49", "priceCurrency": "EUR", "url": url,
+                       "availability": "https://schema.org/InStock"},
+            "hasCourseInstance": {"@type": "CourseInstance", "courseMode": "online", "courseWorkload": "PT1H",
+                                  "instructor": {"@id": PERSON}},
         })
         faq = faq_from_html(page["body"])
         if faq:

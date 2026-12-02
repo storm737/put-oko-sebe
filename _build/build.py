@@ -32,6 +32,8 @@ NAV = [
         ("domina.html",                "Program DOMINA"),
         ("sos-za-roditelje.html",      "SOS za roditelje"),
         ("veliki-mali-razgovori.html", "Veliki i Mali razgovori"),
+        ("masterclass.html",           "Masterclass"),
+        ("dostupni-resursi.html",     "Dostupni resursi"),
     ]),
     ("o-meni.html",  "O meni"),
     ("blog.html",    "Blog"),
@@ -248,6 +250,7 @@ _FOOTER_BF = "".join(_butterfly(i, _BF_PAL[i], st) for i, st in enumerate([
 def footer(prefix=""):
     year = datetime.date.today().year
     mainjs = asset("assets/js/main.js")
+    promojs = asset("assets/js/promo.js")
     return f"""<footer class="footer">
   <div class="footer__bfs" aria-hidden="true">{_FOOTER_BF}</div>
   <div class="wrap">
@@ -267,6 +270,8 @@ def footer(prefix=""):
           <li><a href="{prefix}domina.html">Program DOMINA</a></li>
           <li><a href="{prefix}sos-za-roditelje.html">SOS za roditelje</a></li>
           <li><a href="{prefix}veliki-mali-razgovori.html">Veliki i Mali razgovori</a></li>
+          <li><a href="{prefix}masterclass.html">Masterclass</a></li>
+          <li><a href="{prefix}dostupni-resursi.html">Dostupni resursi</a></li>
         </ul>
       </div>
       <div>
@@ -292,6 +297,7 @@ def footer(prefix=""):
   </div>
 </footer>
 <script src="{prefix}{mainjs}" defer></script>
+<script src="{prefix}{promojs}" data-root="{prefix}" defer></script>
 """
 
 
@@ -378,9 +384,9 @@ def _write(name, text):
 
 
 def build():
-    import pages_home, pages_services, pages_domina, pages_about, pages_blog, seo
+    import pages_home, pages_services, pages_domina, pages_about, pages_blog, pages_resursi, seo
     pages = []
-    for mod in (pages_home, pages_services, pages_domina, pages_about, pages_blog):
+    for mod in (pages_home, pages_services, pages_domina, pages_resursi, pages_about, pages_blog):
         pages += mod.PAGES
 
     # 404 (ne ulazi u sitemap, noindex)

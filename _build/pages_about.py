@@ -233,14 +233,15 @@ KONTAKT_JS = """<script>
     grupni:['Grupni program','Upit — grupni program'],
     domina:['Program DOMINA','Prijava — program DOMINA'],
     sos:['SOS za roditelje','SOS pitanje'],
-    kartice:['Veliki i Mali razgovori (kartice)','Porudžbina — Veliki i Mali razgovori']
+    kartice:['Veliki i Mali razgovori (kartice)','Porudžbina — Veliki i Mali razgovori'],
+    masterclass:['Masterclass za roditelje','Upit — masterclass']
   };
   var q = new URLSearchParams(location.search).get('usluga');
   if(!q || !map[q]) return;
   var sel = document.getElementById('usluga');
   if(sel){ sel.value = map[q][0]; }
   var form = document.getElementById('kontakt-forma');
-  if(form){ form.setAttribute('data-subject', map[q][1] + ' — sa sajta'); }
+  if(form){ var sj = form.querySelector('input[name="subject"]'); if(sj){ sj.value = map[q][1] + ' — sa sajta'; } }
   var h = document.getElementById('kontakt-najava');
   if(h){ h.hidden = false; h.textContent = 'Vaš upit se odnosi na: ' + map[q][0] + '.'; }
 })();
@@ -311,6 +312,7 @@ KONTAKT = """
             <option>Program DOMINA</option>
             <option>SOS za roditelje</option>
             <option>Veliki i Mali razgovori (kartice)</option>
+            <option>Masterclass za roditelje</option>
           </select>
         </div>
 

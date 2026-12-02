@@ -10,8 +10,10 @@
 (function () {
   'use strict';
 
-  var host = document.querySelector('[data-butterflies]');
-  if (!host) return;
+  // svaka sekcija sa data-butterflies dobija svoje leptiriće
+  var hosts = document.querySelectorAll('[data-butterflies]');
+  if (!hosts.length) return;
+  var uid = 0;   // jedinstveni id-jevi gradijenata kad ih ima više na strani
 
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -61,6 +63,7 @@
     '</svg>';
   }
 
+  function setup(host) {
   var layer = document.createElement('div');
   layer.className = 'fly';
   layer.setAttribute('aria-hidden', 'true');
@@ -81,7 +84,7 @@
       el.className = 'bf';
       el.style.width = size + 'px';
       el.style.height = size * 0.8 + 'px';
-      el.innerHTML = butterflySVG(i, PALETTE[i % PALETTE.length]);
+      el.innerHTML = butterflySVG(uid++, PALETTE[i % PALETTE.length]);
       // brzina treperenja i pomak faze su po leptiru različiti
       el.style.setProperty('--flap', rand(0.32, 0.55).toFixed(2) + 's');
       el.style.setProperty('--flap-delay', (-rand(0, 0.5)).toFixed(2) + 's');
@@ -182,4 +185,7 @@
   window.addEventListener('resize', function () {
     clearTimeout(rt); rt = setTimeout(build, 200);
   });
+  }
+
+  Array.prototype.forEach.call(hosts, setup);
 })();
