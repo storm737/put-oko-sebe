@@ -605,3 +605,5 @@ Naslovna: posle ~7 s (čeka da se završi uvodna animacija). Ostale strane: ako 
 okida se na pola strane ili posle 15 s. Najviše 2 puta po poseti (`sessionStorage`), nikad na Masterclass / Kontakt / 404, ne prekida meni, uvod ni kucanje u formi.
 Klik na „Saznaj više“ → mir 30 dana; drugo zatvaranje → mir 2 dana (`localStorage` `pos_promo_until`). Tekst i slika: kicker, naslov i rečenica iz Mininog PDF-a, `mc-kuhinja@sm.webp`; bez cene.
 Za proveru u pregledaču: u konzoli `sessionStorage.clear(); localStorage.removeItem('pos_promo_until')` pa osveži naslovnu.
+
+**Praznični ukrasi na naslovnoj (25.12. — NIJE objavljeno):** Deda Mraz u sankama sa irvasima i velika jelka, SVG u `_build/praznici.py`, stil na kraju `style.css` (`.praznik*`). Posle praznika: `UKLJUCENO = False` u tom fajlu, pa `py _build/build.py`.

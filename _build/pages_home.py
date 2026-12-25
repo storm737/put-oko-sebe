@@ -45,11 +45,13 @@ JSONLD = """{
  "knowsAbout":["emocionalna pismenost","stidljivost kod dece","anksioznost kod dece","vršnjački odnosi","roditeljstvo","kritičko mišljenje"]
 }"""
 
+import praznici
+
 BODY = """
 <!-- ===== Hero ============================================================ -->
 <section class="hero">
   <!-- Fotografija u pozadini, vidljiva 15% (promenljiva --hero-photo-op) -->
-  <div class="hero__bgphoto" aria-hidden="true"><img src="assets/img/hero-pozadina-3.webp" alt="" width="1200" height="1600" decoding="async"></div>
+__PRAZNICI__  <div class="hero__bgphoto" aria-hidden="true"><img src="assets/img/hero-pozadina-3.webp" alt="" width="1200" height="1600" decoding="async"></div>
   <div class="wrap hero__in">
     <div class="hero__text" data-intro-text>
       <p class="hero__welcome"><span>Dobrodošli u Put oko sebe</span></p>
@@ -381,7 +383,7 @@ POSTS = "".join([
 ])
 
 BODY = (BODY
-        .replace("__TICKER__", TICKER)
+        .replace("__PRAZNICI__", praznici.HTML).replace("__TICKER__", TICKER)
         .replace("__ICON_IND__", ICON_IND)
         .replace("__ICON_GRP__", ICON_GRP)
         .replace("__ICON_SOS__", ICON_SOS)

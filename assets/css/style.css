@@ -1533,3 +1533,62 @@ form button[type="submit"][disabled]{ opacity:.65; cursor:progress; }
   .promo__later{ margin-inline:auto; }
 }
 @media (prefers-reduced-motion: reduce){ .promo__backdrop, .promo__box{ transition:none; } }
+
+/* Zvezdica i napomene u labelama crtaju se iz CSS-a: tako ne ulaze u nazive polja u mejlovima koje salje Netlify. */
+.field .req::after{ content:"*"; }
+.field .hint::after{ content:attr(data-hint); }
+
+/* ---------- Praznični ukrasi na naslovnoj (_build/praznici.py) ---------- */
+.praznik{ position:absolute; inset:0; pointer-events:none; overflow:hidden; container-type:inline-size; }
+.praznik svg{ position:absolute; height:auto; display:block; }
+.praznik__jelka{ z-index:3; overflow:visible; right:.4%; bottom:0; width:clamp(130px,min(18vw,32svh),300px); }
+/* Deda Mraz sa irvasima: preleće stranu sleva nadesno, iznad teksta i Mine */
+.praznik__sanke{ --sw:clamp(260px,min(28vw,46svh),420px); z-index:1; left:0; overflow:visible; width:var(--sw);
+  top:calc(var(--hero-pt) + 4px - var(--sw) * .327);   /* sanke odmah iznad Minine glave (visina = .327 širine) */
+  animation:praznik-let 20s linear -5s infinite; }
+/* lampice na jelci: pale se i gase naizmenično, zvezda blago pulsira */
+.lampica{ animation:lampica 2.4s ease-in-out infinite; }
+.lampica:nth-child(3n+1){ animation-delay:-.8s; }
+.lampica:nth-child(3n+2){ animation-delay:-1.6s; }
+.zvezda-sjaj{ animation:zvezda-sjaj 3s ease-in-out infinite; }
+/* Deda Mraz maše */
+.deda__ruka{ transform-origin:60px 78px; animation:deda-mase 1.1s ease-in-out infinite; }
+@keyframes deda-mase{ 0%,100%{ transform:rotate(-16deg); } 50%{ transform:rotate(16deg); } }
+@keyframes lampica{ 0%,35%,100%{ opacity:1; } 60%,75%{ opacity:.22; } }
+@keyframes zvezda-sjaj{ 0%,100%{ opacity:.75; } 50%{ opacity:.3; } }
+/* galop: noga se njiše iz kuka/ramena, cevanica se savija u kolenu */
+.irvas, .noga, .cevanica{ animation:1s ease-in-out infinite; }
+.irvas{ animation-name:irvas-skok; transform-origin:115px 110px; }
+.noga--p{ animation-name:noga-p; } .noga--p .cevanica{ animation-name:cev-p; }
+.noga--z{ animation-name:noga-z; } .noga--z .cevanica{ animation-name:cev-z; }
+.noga--d, .noga--d .cevanica{ animation-delay:-.14s; }
+.irvas--2, .irvas--2 .noga, .irvas--2 .cevanica{ animation-delay:-.45s; }
+.irvas--2 .noga--d, .irvas--2 .noga--d .cevanica{ animation-delay:-.59s; }
+@keyframes irvas-skok{ 0%,100%{ transform:translateY(-3px) rotate(-2deg); } 50%{ transform:translateY(3px) rotate(2deg); } }
+@keyframes noga-p{ 0%,100%{ transform:rotate(-12deg); } 50%{ transform:rotate(38deg); } }
+@keyframes cev-p{ 0%,100%{ transform:rotate(-14deg); } 30%{ transform:rotate(12deg); } 55%{ transform:rotate(38deg); } 80%{ transform:rotate(30deg); } }
+@keyframes noga-z{ 0%,100%{ transform:rotate(10deg); } 50%{ transform:rotate(-42deg); } }
+@keyframes cev-z{ 0%,100%{ transform:rotate(14deg); } 50%{ transform:rotate(6deg); } 75%{ transform:rotate(34deg); } }
+@keyframes praznik-let{
+  0%{ translate:-105% 6px; } 25%{ translate:calc(25cqw - 79%) -4px; }
+  50%{ translate:calc(50cqw - 52%) 8px; } 75%{ translate:calc(75cqw - 26%) -4px; }
+  100%{ translate:100cqw 6px; }
+}
+/* mesta iznad Mine za sanke (samo dok su ukrasi uključeni) */
+@media (min-width:1000px){
+  .hero:has(.praznik__sanke){ --hero-pt:clamp(115px,18svh,175px); }
+}
+@media (max-width:999px){
+  .praznik__jelka{ right:0; width:clamp(104px,29vw,220px); }
+  /* jedna kolona: let ide između ikonica i Mine; mesto pravi margina iznad portreta */
+  .hero:has(.praznik__sanke){ --cut:min(clamp(420px,92vw,560px) * 1.04,540px); --sw:clamp(240px,42vw,360px); }
+  .hero:has(.praznik__sanke) .hero__art{ margin-top:calc(var(--sw) * .327 - .4rem); }
+  .praznik__sanke{ --sw:clamp(240px,42vw,360px); top:auto; bottom:calc(var(--cut) + 2px); }
+}
+@media (max-width:560px){
+  .hero:has(.praznik__sanke){ --cut:min(clamp(380px,100vw,470px) * 1.04,470px); }
+}
+@media (prefers-reduced-motion:reduce){
+  .praznik__sanke, .lampica, .zvezda-sjaj, .deda__ruka, .irvas, .noga, .cevanica{ animation:none; }
+  .praznik__sanke{ left:auto; right:2%; }
+}

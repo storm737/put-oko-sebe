@@ -276,11 +276,11 @@ KONTAKT = """
         <p hidden aria-hidden="true"><label>Ne popunjavati ovo polje: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form__row">
           <div class="field">
-            <label for="ime">Ime i prezime <span class="req">*</span></label>
+            <label for="ime">Ime i prezime <span class="req"></span></label>
             <input id="ime" name="Ime i prezime" type="text" required autocomplete="name">
           </div>
           <div class="field">
-            <label for="mail">Email <span class="req">*</span></label>
+            <label for="mail">Email <span class="req"></span></label>
             <input id="mail" name="Email" type="email" required autocomplete="email">
           </div>
         </div>
@@ -297,7 +297,7 @@ KONTAKT = """
             </select>
           </div>
           <div class="field">
-            <label for="uzrast">Uzrast deteta <span class="hint">(ako je relevantno)</span></label>
+            <label for="uzrast">Uzrast deteta <span class="hint" data-hint="(ako je relevantno)"></span></label>
             <input id="uzrast" name="Uzrast deteta" type="text" inputmode="numeric" placeholder="npr. 9">
           </div>
         </div>
@@ -317,7 +317,7 @@ KONTAKT = """
         </div>
 
         <div class="field">
-          <label for="poruka">Šta vas je navelo da mi se javite? <span class="req">*</span></label>
+          <label for="poruka">Šta vas je navelo da mi se javite? <span class="req"></span></label>
           <textarea id="poruka" name="Poruka" required placeholder="Opišite ukratko situaciju — onoliko koliko vam je prijatno."></textarea>
         </div>
 

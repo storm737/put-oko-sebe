@@ -247,20 +247,20 @@ BODY = """
         <p hidden aria-hidden="true"><label>Ne popunjavati ovo polje: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
         <div class="form__row">
           <div class="field">
-            <label for="mc-ime">Ime i prezime <span class="req">*</span></label>
+            <label for="mc-ime">Ime i prezime <span class="req"></span></label>
             <input id="mc-ime" name="Ime i prezime" type="text" required autocomplete="name">
           </div>
           <div class="field">
-            <label for="mc-mail">Email <span class="req">*</span></label>
+            <label for="mc-mail">Email <span class="req"></span></label>
             <input id="mc-mail" name="Email" type="email" required autocomplete="email">
           </div>
         </div>
         <div class="field">
-          <label for="mc-tel">Telefon <span class="req">*</span></label>
+          <label for="mc-tel">Telefon <span class="req"></span></label>
           <input id="mc-tel" name="Telefon" type="tel" required autocomplete="tel">
         </div>
         <div class="field">
-          <label for="mc-poruka">Pitanje ili napomena <span class="hint">(nije obavezno)</span></label>
+          <label for="mc-poruka">Pitanje ili napomena <span class="hint" data-hint="(nije obavezno)"></span></label>
           <textarea id="mc-poruka" name="Poruka" style="min-height:96px"></textarea>
         </div>
         <button class="btn" type="submit">Prijavi se za masterclass <span class="arr">→</span></button>
@@ -498,11 +498,11 @@ RESURSI_BODY = """
         __HP__
         <div class="form__row">
           <div class="field">
-            <label for="st-ime">Ime i prezime <span class="req">*</span></label>
+            <label for="st-ime">Ime i prezime <span class="req"></span></label>
             <input id="st-ime" name="Ime i prezime" type="text" required autocomplete="name">
           </div>
           <div class="field">
-            <label for="st-mail">Email <span class="req">*</span></label>
+            <label for="st-mail">Email <span class="req"></span></label>
             <input id="st-mail" name="Email" type="email" required autocomplete="email">
           </div>
         </div>
@@ -606,16 +606,16 @@ RESURSI_BODY = """
         __HP__
         <div class="form__row">
           <div class="field">
-            <label for="ui-ime">Ime i prezime <span class="req">*</span></label>
+            <label for="ui-ime">Ime i prezime <span class="req"></span></label>
             <input id="ui-ime" name="Ime i prezime" type="text" required autocomplete="name">
           </div>
           <div class="field">
-            <label for="ui-mail">Email <span class="req">*</span></label>
+            <label for="ui-mail">Email <span class="req"></span></label>
             <input id="ui-mail" name="Email" type="email" required autocomplete="email">
           </div>
         </div>
         <div class="field">
-          <label for="ui-tel">Telefon <span class="req">*</span></label>
+          <label for="ui-tel">Telefon <span class="req"></span></label>
           <input id="ui-tel" name="Telefon" type="tel" required autocomplete="tel">
         </div>
         <button class="btn" type="submit">Poruči e-book <span class="arr">→</span></button>
